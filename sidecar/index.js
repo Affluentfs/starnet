@@ -22413,6 +22413,8 @@ async function runOnceCore(o) {
   // COMMS and the channel hubs share one rule; a recovery continuation and internal self-talk never move.
   if (o.voiceTurn === true && !o.voiceRoute && !o.recovery && !o.internal) {
     try { o = await applyVoiceTurnRoute(o); } catch (e) { failNote('voiceChat.route', e); }
+    // LINX (linx-main): a spoken desk turn gets the short spoken-reply shape (sidecar/remote/voice-style.js)
+    try { o = Object.assign({}, o, { system: require('./remote/voice-style.js').deskVoiceSystem(o) }); } catch (e) { failNote('voiceChat.style', e); }
   }
   const { key, system: rawSystem, agentId = 'agent', signal, runId } = o;
   /* HAND TO AN AGENT (quest plan Phase 4, 2026-11-23): a quest the Commander handed to this agent is bound to THIS run, so
